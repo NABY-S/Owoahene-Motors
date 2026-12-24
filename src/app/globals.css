@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Colours taken from the logo: red, blue and black on white. */
+@theme {
+  --color-page: #ffffff;
+  --color-panel: #f3f5f9;
+  --color-body: #111216;
+  --color-muted: #4a505c;
+  --color-brand: #d50f16;
+  --color-royal: #1114c4;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-body);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-royal);
+}

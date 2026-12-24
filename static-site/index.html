@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Owoahene Motors | Vehicles</title>
+    <link rel="icon" href="assets/icon.png">
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/config.js"></script>
+    <script defer src="assets/supabase.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="bg-page text-body">
+    <header class="border-b-4 border-brand">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 p-4">
+        <a href="./" aria-label="Owoahene Motors home">
+          <img src="assets/logo.png" alt="Owoahene Motors" class="h-auto w-48">
+        </a>
+        <span class="text-sm font-semibold text-royal">Vehicles</span>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-6xl p-4 py-10">
+      <h1 class="mb-6 text-3xl font-bold">Vehicles</h1>
+      <p class="mb-4 text-muted">Browse published vehicles from Owoahene Motors.</p>
+      <p id="status" role="status" aria-live="polite">Loading vehicles...</p>
+      <div id="vehicles" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <button id="more" class="mt-6 rounded-full bg-brand px-6 py-3 font-semibold text-page" hidden>
+        Load more
+      </button>
+    </main>
+    <footer class="border-t border-body/10 p-6 text-center text-sm text-muted">
+      Owoahene Motors · Patasi Mango Down, Kumasi, Ghana
+      <p><a class="underline" href="admin.html">Staff sign in</a></p>
+    </footer>
+  </body>
+</html>

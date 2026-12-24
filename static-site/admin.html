@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Staff sign in | Owoahene Motors</title>
+    <link rel="icon" href="assets/icon.png">
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/config.js"></script>
+    <script defer src="assets/supabase.js"></script>
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body class="bg-page text-body">
+    <main id="login" class="mx-auto max-w-sm p-8 pt-12 text-center" hidden>
+      <a href="./"><img src="assets/logo.png" alt="Owoahene Motors" class="mx-auto h-auto w-52"></a>
+      <h1 class="mt-6 text-2xl font-bold text-brand">Staff sign in</h1>
+      <form id="login-form" class="mt-6 space-y-4 text-left">
+        <label class="block text-sm text-muted">
+          Email
+          <input class="mt-1 w-full rounded-lg border border-body/15 bg-panel px-3 py-2 text-body"
+            name="email" type="email" autocomplete="username" required>
+        </label>
+        <label class="block text-sm text-muted">
+          Password
+          <input class="mt-1 w-full rounded-lg border border-body/15 bg-panel px-3 py-2 text-body"
+            name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button id="login-button" class="w-full rounded-full bg-brand py-3 font-semibold text-page">
+          Sign in
+        </button>
+      </form>
+    </main>
+    <div id="dashboard" class="md:flex md:min-h-screen" hidden>
+      <aside class="border-body/10 bg-panel p-4 md:w-60 md:shrink-0 md:border-r">
+        <a href="./"><img src="assets/logo.png" alt="Owoahene Motors" class="w-52"></a>
+        <nav id="admin-nav" class="my-4 flex flex-wrap gap-1 md:flex-col" aria-label="Staff tools"></nav>
+        <div class="text-sm text-muted">
+          <p id="staff-name"></p>
+          <p id="staff-role" class="mb-2"></p>
+          <button id="sign-out" class="rounded-full border border-muted/40 px-4 py-1 text-body">
+            Sign out
+          </button>
+        </div>
+      </aside>
+      <main class="min-w-0 flex-1 p-6">
+        <div id="admin-content" aria-live="polite"></div>
+      </main>
+    </div>
+    <p id="message" role="status" aria-live="polite" class="mx-auto max-w-2xl p-4 text-center text-red-700">
+      Checking staff access...
+    </p>
+    <button id="retry" class="mx-auto block rounded-full border border-muted/40 px-4 py-1" hidden>
+      Retry access check
+    </button>
+  </body>
+</html>

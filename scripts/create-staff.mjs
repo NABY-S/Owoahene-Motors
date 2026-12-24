@@ -18,6 +18,9 @@ let [email, fullName, roleCode] = process.argv.slice(2);
 let password = process.env.STAFF_PASSWORD;
 
 if (!email || !fullName || !password) {
+  if (!password && (!process.stdin.isTTY || !process.stdout.isTTY)) {
+    fail("Enter the password in an interactive terminal, or provide STAFF_PASSWORD securely.");
+  }
   let hidden = false;
   const output = new Writable({
     write(chunk, encoding, done) {
@@ -47,19 +50,55 @@ if (!fullName) fail("A name is required.");
 if (password.length < 12) fail("The password must be 12 characters or more.");
 
 const db = createClient(url, key, { auth: { persistSession: false } });
+const normalizedEmail = email.trim().toLowerCase();
+const emailPattern = normalizedEmail.replace(/[\\%_]/g, "\\$&");
+const existingProfile = await db
+  .from("profiles")
+  .select("id")
+  .ilike("email", emailPattern)
+  .limit(1);
+if (existingProfile.error)
+  fail(`Could not check existing profiles: ${existingProfile.error.message}`);
+if (existingProfile.data.length)
+  fail("A profile with this email already exists. No changes were made.");
+
+const perPage = 100;
+for (let page = 1; ; page += 1) {
+  const existingUsers = await db.auth.admin.listUsers({ page, perPage });
+  if (existingUsers.error)
+    fail(`Could not check existing Auth users: ${existingUsers.error.message}`);
+  if (existingUsers.data.users.some((user) => user.email?.toLowerCase() === normalizedEmail)) {
+    fail("An Auth user with this email already exists. No changes were made.");
+  }
+  if (existingUsers.data.users.length < perPage) break;
+}
+
 const role = await db.from("roles").select("id").eq("code", roleCode).single();
 if (role.error) {
   fail(`Could not read role "${roleCode}". Run: npm run setup:check (${role.error.message})`);
 }
 
-const created = await db.auth.admin.createUser({ email, password, email_confirm: true });
+const created = await db.auth.admin.createUser({
+  email: normalizedEmail,
+  password,
+  email_confirm: true,
+});
 if (created.error) fail(created.error.message);
 
-const profile = await db
-  .from("profiles")
-  .insert({ id: created.data.user.id, role_id: role.data.id, full_name: fullName, email });
+const profile = await db.from("profiles").insert({
+  id: created.data.user.id,
+  role_id: role.data.id,
+  full_name: fullName,
+  email: normalizedEmail,
+  is_active: true,
+});
 if (profile.error) {
-  await db.auth.admin.deleteUser(created.data.user.id);
+  const cleanup = await db.auth.admin.deleteUser(created.data.user.id);
+  if (cleanup.error) {
+    fail(
+      `Profile creation failed: ${profile.error.message}. Could not remove the newly created Auth user ${created.data.user.id}: ${cleanup.error.message}`,
+    );
+  }
   fail(profile.error.message);
 }
-console.log(`Created ${roleCode} account for ${email}`);
+console.log(`Created active ${roleCode} account for ${normalizedEmail}`);

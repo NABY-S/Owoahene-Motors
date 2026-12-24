@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Set staff password | Owoahene Motors</title>
+    <link rel="icon" href="assets/icon.png">
+    <link rel="stylesheet" href="assets/style.css">
+    <script defer src="assets/config.js"></script>
+    <script defer src="assets/supabase.js"></script>
+    <script type="module" src="welcome.js"></script>
+  </head>
+  <body class="bg-page text-body">
+    <main class="mx-auto max-w-sm p-8 pt-12 text-center">
+      <a href="./"><img src="assets/logo.png" alt="Owoahene Motors" class="mx-auto h-auto w-52"></a>
+      <h1 class="mt-6 text-2xl font-bold text-brand">Set your staff password</h1>
+      <form id="password-form" class="mt-6 space-y-4 text-left" hidden>
+        <label class="block text-sm text-muted">
+          New password (12 characters or more)
+          <input class="mt-1 w-full rounded-lg border border-body/15 bg-panel px-3 py-2 text-body"
+            name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required>
+        </label>
+        <button id="submit" class="w-full rounded-full bg-brand py-3 font-semibold text-page">
+          Set password
+        </button>
+      </form>
+      <p id="status" role="status" aria-live="polite" class="mt-4 text-muted">Checking your one-time link...</p>
+    </main>
+  </body>
+</html>

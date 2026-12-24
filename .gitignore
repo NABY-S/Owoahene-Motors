@@ -1,7 +1,10 @@
 node_modules
 .next
+.DS_Store
+supabase/.temp/
 next-env.d.ts
 *.tsbuildinfo
 .env*
 !.env.example
 .vercel
+dist-static

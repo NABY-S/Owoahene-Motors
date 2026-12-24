@@ -8,6 +8,9 @@
    name order). Do not run anything in `supabase/local/` or `supabase/tests/` there.
 5. `npm run setup:admin`, `npm run setup:samples`, `npm run setup:check`, then `npm run dev`.
 
+The admin script checks for existing profiles and Auth users by email and stops without changing
+them if it finds a match. Run it in an interactive terminal to enter the password without echoing it.
+
 A step-by-step version for first-time users is in `START HERE.md`.
 
 ## Staff invitations and email

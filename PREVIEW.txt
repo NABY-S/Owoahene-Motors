@@ -1,0 +1,17 @@
+Owoahene Motors: what is in this folder
+
+THE PAGES (open with a double-click, no setup)
+  index.html        home page
+  cars.html         all cars          cars/    one page per car
+  saved.html   compare.html   contact.html   privacy.html
+  admin/index.html  admin sign-in (press Sign in; no password needed)
+  admin/            dashboard and every admin screen
+  css/  js/  images/   styling, scripts and photos used by these pages
+
+  These pages are for looking. Nothing typed into them is saved, and they
+  do not connect to Supabase, even after you set it up.
+
+THE WORKING SYSTEM (this is what connects to Supabase; see START HERE.md)
+  src/app/(public)/  website pages
+  src/app/admin/     admin pages
+  supabase/setup.sql database setup
